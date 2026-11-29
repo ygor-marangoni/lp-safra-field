@@ -1310,3 +1310,11 @@ main > .section .section-head { margin-bottom: 48px; }
   from { opacity: 0; filter: blur(6px); transform: translate3d(-10px,-14px,0); }
   to { opacity: 1; filter: blur(0); transform: translate3d(0,0,0); }
 }
+
+/* Ajuste da composição somente no desktop até 1600 px. */
+@media (min-width: 1051px) and (max-width: 1600px) {
+  .hero-art { translate: 28px 0; }
+}
+@media (min-width: 1440px) and (max-width: 1600px) {
+  .hero-hand-fade { translate: 16px -5px; }
+}
