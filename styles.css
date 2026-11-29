@@ -1270,11 +1270,19 @@ main > .section .section-head { margin-bottom: 48px; }
 
 /* Entrada previsível no mobile: copy estática e aparelho sem assentamento com bounce. */
 @media (max-width: 850px) {
-  .hero .hero-phone { animation: mobile-phone-enter .68s cubic-bezier(.2,.8,.2,1) both; }
+  .hero .hero-phone {
+    animation:
+      mobile-phone-enter .68s cubic-bezier(.2,.8,.2,1) both,
+      mobile-phone-float 5.2s .68s ease-in-out infinite;
+  }
 }
 @keyframes mobile-phone-enter {
   from { opacity: 0; transform: translateY(-12px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mobile-phone-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
 }
 @media (max-width: 850px) and (prefers-reduced-motion: reduce) {
   .hero .hero-phone { animation: none; opacity: 1; transform: none; }
