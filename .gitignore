@@ -1,0 +1,18 @@
+# Referências visuais e páginas arquivadas.
+/referencia 1 - valete/
+/referencia 2 - payevo/
+/referencia 3 -paytrack/
+/referenciq hero/
+/Site Inter/
+/Assets/referencias-chat/
+/*.mhtml
+
+# Documentos de trabalho e instruções do projeto.
+*.md
+
+# Arquivos locais e temporários.
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+*.tmp
