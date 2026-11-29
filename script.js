@@ -11,7 +11,6 @@ if (navShell && menu && nav && menuPanel) {
   let previousBodyLeft = '';
   let previousBodyRight = '';
   let previousBodyWidth = '';
-  navShell.classList.add('js-nav');
   function setMenu(open, restoreFocus = false) {
     const wasOpen = menu.getAttribute('aria-expanded') === 'true';
     const isOpen = narrowNav.matches && Boolean(open);
@@ -215,6 +214,9 @@ if (heroForTexture) {
 
 const heroTitle = document.querySelector('.hero h1');
 if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const mobileHeroMotion = window.matchMedia('(max-width: 850px)').matches;
+  const characterDelay = mobileHeroMotion ? 20 : 13;
+  const maximumCharacterDelay = mobileHeroMotion ? 800 : 780;
   let characterIndex = 0;
   const walker = document.createTreeWalker(heroTitle, NodeFilter.SHOW_TEXT);
   const textNodes = [];
@@ -232,7 +234,7 @@ if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
         const span = document.createElement('span');
         span.className = 'hero-char';
         span.textContent = character;
-        span.style.animationDelay = `${Math.min(characterIndex * 13, 780)}ms`;
+        span.style.animationDelay = `${Math.min(characterIndex * characterDelay, maximumCharacterDelay)}ms`;
         characterIndex += 1;
         word.append(span);
       });

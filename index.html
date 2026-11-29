@@ -8,8 +8,50 @@
   <meta name="theme-color" content="#f4f1ea">
   <title>Safra Field — Gestão da consultoria agronômica</title>
   <link rel="icon" href="Assets/logoicon.svg" type="image/svg+xml">
+  <script>
+    (() => {
+      const navigation = performance.getEntriesByType?.('navigation')?.[0];
+      const wasReloaded = navigation?.type === 'reload' || performance.navigation?.type === 1;
+      if (!wasReloaded || location.hash || !window.matchMedia('(max-width: 850px)').matches) return;
+
+      const previousRestoration = history.scrollRestoration;
+      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+      let keepReloadAtTop = true;
+      history.scrollRestoration = 'manual';
+      document.documentElement.style.scrollBehavior = 'auto';
+      const restoreAfterUserInput = () => {
+        if (!keepReloadAtTop) return;
+        keepReloadAtTop = false;
+        window.removeEventListener('scroll', keepPageAtTop);
+        history.scrollRestoration = previousRestoration;
+        document.documentElement.style.scrollBehavior = previousScrollBehavior;
+      };
+      const keepPageAtTop = () => {
+        if (keepReloadAtTop && window.scrollY > 0) window.scrollTo(0, 0);
+      };
+      window.addEventListener('scroll', keepPageAtTop, { passive: true });
+      window.addEventListener('pageshow', () => {
+        window.scrollTo(0, 0);
+      }, { once: true });
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((eventName) => {
+        window.addEventListener(eventName, restoreAfterUserInput, { once: true, passive: eventName !== 'keydown' });
+      });
+      window.addEventListener('hashchange', restoreAfterUserInput, { once: true });
+      window.addEventListener('pagehide', restoreAfterUserInput, { once: true });
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <noscript>
+    <style>
+      @media (max-width: 1050px) {
+        .menu-toggle { display: none !important; }
+        .mobile-menu { position: static !important; display: grid !important; width: 100% !important; max-height: none !important; overflow: visible !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
+        .mobile-menu .navigation { position: static !important; inset: auto !important; max-height: none !important; overflow: visible !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; }
+        .mobile-menu .mobile-menu-cta { display: flex !important; }
+      }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -19,7 +61,7 @@
         <img src="Assets/logoicon.svg" alt="" width="28" height="28">
         <span>Safra <span class="brand-field">Field</span></span>
       </a>
-      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navegacao" hidden><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navegacao"><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span></button>
       <div class="mobile-menu">
         <nav class="navigation" id="navegacao" aria-label="Navegação principal">
           <a href="#como-funciona">Conheça o Safra Field</a><a href="#funcionalidades">Recursos</a><a href="#comparacao">Field ou CRM?</a><a href="#planos">Planos</a><a href="#faq">FAQ</a>
