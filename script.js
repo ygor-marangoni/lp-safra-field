@@ -69,11 +69,18 @@ if (navShell && menu && nav && menuPanel) {
     const link = event.target.closest('a');
     if (!link || !narrowNav.matches) return;
     const destination = document.getElementById(link.hash.slice(1));
+    if (!destination) return;
+    event.preventDefault();
     setMenu(false);
-    if (destination) {
-      destination.setAttribute('tabindex', '-1');
-      destination.focus({ preventScroll: true });
-    }
+    history.pushState(null, '', link.hash);
+    destination.setAttribute('tabindex', '-1');
+    destination.focus({ preventScroll: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      destination.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }));
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') setMenu(false, true);
@@ -96,98 +103,122 @@ if (navShell && menu && nav && menuPanel) {
   });
 }
 
-const demo = document.querySelector('[data-demo]');
+const demo = document.querySelector('#como-funciona.demo');
 if (demo) {
-  const steps = [...demo.querySelectorAll('.demo-step')];
-  const stageTitle = demo.querySelector('[data-stage-title]');
-  const stageDetail = demo.querySelector('[data-stage-detail]');
-  const device = demo.querySelector('.demo-device');
-  const caption = demo.querySelector('.demo-caption');
-  const status = demo.querySelector('[data-stage-status]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const inlineState = document.createElement('p');
-  inlineState.className = 'inline-state';
-  let activeIndex = -1;
-  let manualPosition = null;
+  const timeline = demo.querySelector('[data-demo]');
+  const steps = [...demo.querySelectorAll('[data-demo-step]')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    demo.classList.add('motion-ready');
+    const introObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        demo.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.62, rootMargin: '0px 0px -12% 0px' });
+    introObserver.observe(demo.querySelector('.demo-intro'));
 
-  function showStep(index) {
-    if (activeIndex === index) return;
-    const step = steps[index];
-    const { title, detail } = step.dataset;
-    activeIndex = index;
-    stageTitle.textContent = title;
-    stageDetail.textContent = detail;
-    caption.textContent = 'Tela inicial do Safra Field. Etapa ilustrada: ' + title + '.';
-    inlineState.textContent = title + ' · ' + detail;
-    step.append(inlineState);
-    steps.forEach((entry, position) => {
-      const button = entry.querySelector('button');
-      if (position === index) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
-    });
-    device.style.setProperty('--stage-offset', index * 9 + 'px');
+    const cardObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.48, rootMargin: '0px 0px -12% 0px' });
+    steps.forEach((step) => cardObserver.observe(step));
   }
-
-  steps.forEach((step, index) => {
-    const button = step.querySelector('button');
-    button.disabled = false;
-    button.addEventListener('click', () => {
-      manualPosition = window.scrollY;
-      showStep(index);
-      status.textContent = 'Etapa ' + (index + 1) + ' de ' + steps.length + '. ' + step.dataset.title + '.';
+  const updateTimeline = () => {
+    frame = 0;
+    const bounds = timeline.getBoundingClientRect();
+    const anchor = window.innerHeight * .52;
+    const progress = Math.max(0, Math.min(1, (anchor - bounds.top) / Math.max(bounds.height, 1)));
+    timeline.style.setProperty('--demo-progress', String(progress));
+    let activeIndex = 0;
+    steps.forEach((step, index) => {
+      if (step.getBoundingClientRect().top <= anchor) activeIndex = index;
     });
-  });
-  showStep(0);
-
-  window.addEventListener('scroll', () => {
-    if (frame || narrowNav.matches || reducedMotion.matches) return;
+    steps.forEach((step, index) => {
+      const active = index === activeIndex;
+      step.classList.toggle('is-active', active);
+      if (active) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+  };
+  const scheduleUpdate = () => {
+    if (frame) return;
     frame = window.requestAnimationFrame(() => {
-      frame = 0;
-      const bounds = demo.getBoundingClientRect();
-      const activationLine = window.innerHeight * .58;
-      if (bounds.top > activationLine || bounds.bottom < activationLine) return;
-      if (manualPosition !== null && Math.abs(window.scrollY - manualPosition) < 90) return;
-      manualPosition = null;
-      const next = steps.reduce((last, step, index) =>
-        step.getBoundingClientRect().top <= activationLine ? index : last, 0);
-      showStep(next);
+      updateTimeline();
     });
-  }, { passive: true });
+  };
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  updateTimeline();
 }
 
 const featureJourney = document.querySelector('[data-feature-journey]');
 if (featureJourney) {
   const featureSteps = [...featureJourney.querySelectorAll('[data-feature-step]')];
   const featurePanels = [...featureJourney.querySelectorAll('[data-feature-panel]')];
-  let currentFeature = 0;
+  const featureScene = featureJourney.querySelector('.feature-journey__scene');
+  const stickyHeader = document.querySelector('.site-header');
+  let activeFeature = -1;
+  let featureFrame = 0;
   const selectFeature = (index) => {
-    if (index === currentFeature && featureSteps[index]?.classList.contains('is-active')) return;
-    currentFeature = index;
+    if (index === activeFeature) return;
+    activeFeature = index;
     featureSteps.forEach((step, position) => {
       const active = position === index;
       step.classList.toggle('is-active', active);
-      step.querySelector('button')?.setAttribute('aria-expanded', String(active));
+      if (active) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
     });
     featurePanels.forEach((panel, position) => {
       const active = position === index;
-      panel.hidden = false;
       panel.classList.toggle('is-active', active);
       panel.setAttribute('aria-hidden', String(!active));
     });
   };
-  featureSteps.forEach((step, index) => {
-    step.querySelector('button')?.addEventListener('click', () => selectFeature(index));
-  });
-  if ('IntersectionObserver' in window && window.matchMedia('(min-width: 761px)').matches) {
-    const featureObserver = new IntersectionObserver((entries) => {
-      const centered = entries.filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (centered) selectFeature(Number(centered.target.dataset.featureStep));
-    }, { rootMargin: '-38% 0px -38% 0px', threshold: [0, .2, .45, .7] });
-    featureSteps.forEach((step) => featureObserver.observe(step));
-  }
+  const updateStickyPosition = () => {
+    if (!featureScene || window.matchMedia('(max-width: 760px)').matches) return;
+    const viewportHeight = window.innerHeight;
+    const headerHeight = stickyHeader?.getBoundingClientRect().height ?? 88;
+    const clearance = Math.min(headerHeight, viewportHeight * .22);
+    const maxSceneHeight = window.matchMedia('(max-width: 1050px)').matches ? 540 : 620;
+    const sceneHeight = Math.max(280, Math.min(maxSceneHeight, viewportHeight - clearance - 32));
+    const stickyTop = clearance + Math.max((viewportHeight - clearance - sceneHeight) / 2, 16);
+    featureJourney.style.setProperty('--resources-sticky-height', `${sceneHeight}px`);
+    featureJourney.style.setProperty('--resources-sticky-top', `${stickyTop}px`);
+  };
+  const updateActiveFeature = () => {
+    featureFrame = 0;
+    const viewportHeight = window.innerHeight;
+    const headerHeight = stickyHeader?.getBoundingClientRect().height ?? 0;
+    const readerTop = Math.min(headerHeight, viewportHeight * .22);
+    const readerCenter = readerTop + (viewportHeight - readerTop) / 2;
+    const centers = featureSteps.map((step) => {
+      const bounds = step.getBoundingClientRect();
+      return bounds.top + bounds.height / 2;
+    });
+    const distances = centers.map((center) => Math.abs(center - readerCenter));
+    const nextFeature = distances.indexOf(Math.min(...distances));
+    if (nextFeature === activeFeature) return;
+    selectFeature(nextFeature);
+  };
+  const scheduleFeatureUpdate = () => {
+    if (featureFrame) return;
+    featureFrame = window.requestAnimationFrame(updateActiveFeature);
+  };
+  const handleFeatureResize = () => {
+    updateStickyPosition();
+    scheduleFeatureUpdate();
+  };
+  updateStickyPosition();
   selectFeature(0);
+  updateActiveFeature();
+  window.addEventListener('scroll', scheduleFeatureUpdate, { passive: true });
+  window.addEventListener('resize', handleFeatureResize, { passive: true });
 }
 
 const heroForTexture = document.querySelector('.hero');
@@ -244,4 +275,17 @@ if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   });
   heroTitle.setAttribute('aria-label', 'Sua visita fica registrada. Mesmo sem sinal.');
   document.documentElement.classList.add('hero-motion-ready');
+}
+
+const problemSection = document.querySelector('.problem-section');
+if (problemSection && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  problemSection.classList.add('motion-pending');
+  const problemObserver = new IntersectionObserver((entries, observer) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      problemSection.classList.add('is-visible');
+      problemSection.classList.remove('motion-pending');
+      observer.disconnect();
+    }
+  }, { threshold: 0.12 });
+  problemObserver.observe(problemSection);
 }
