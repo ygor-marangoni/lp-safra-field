@@ -221,6 +221,79 @@ if (featureJourney) {
   window.addEventListener('resize', handleFeatureResize, { passive: true });
 }
 
+const resourcesSection = document.querySelector('.resources');
+if (resourcesSection && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  resourcesSection.classList.add('resources-motion-ready');
+  const sectionRevealObserver = new IntersectionObserver((entries, observer) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      resourcesSection.classList.add('is-visible');
+      observer.disconnect();
+    }
+  }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+  sectionRevealObserver.observe(resourcesSection);
+
+  const resourceScene = resourcesSection.querySelector('.feature-journey__scene');
+  if (resourceScene) {
+    const resourceSceneObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        resourceScene.classList.add('is-revealed');
+        observer.disconnect();
+      }
+    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+    resourceSceneObserver.observe(resourceScene);
+  }
+
+  const resourceStepRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  resourcesSection.querySelectorAll('.feature-step').forEach((step) => resourceStepRevealObserver.observe(step));
+}
+
+const benefitsSection = document.querySelector('.section.modules');
+if (benefitsSection && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const benefitsIntro = benefitsSection.querySelector('.modules-intro');
+  const benefitCards = [...benefitsSection.querySelectorAll('.benefit-card')];
+  const benefitsRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      if (entry.target === benefitsIntro) benefitsSection.classList.add('benefits-is-visible');
+      else entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+
+  if (benefitsIntro) benefitsRevealObserver.observe(benefitsIntro);
+  benefitCards.forEach((card) => benefitsRevealObserver.observe(card));
+}
+
+const plansSection = document.querySelector('.plans');
+if (plansSection && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const plansHeader = plansSection.querySelector('.plans-head');
+  if (plansHeader) {
+    const plansHeaderObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        plansSection.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+    plansHeaderObserver.observe(plansHeader);
+  }
+  const planCardObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  plansSection.querySelectorAll('.plan-card').forEach((card) => planCardObserver.observe(card));
+}
+
 const heroForTexture = document.querySelector('.hero');
 if (heroForTexture) {
   let textureFrame = 0;
@@ -288,4 +361,54 @@ if (problemSection && 'IntersectionObserver' in window && !window.matchMedia('(p
     }
   }, { threshold: 0.12 });
   problemObserver.observe(problemSection);
+}
+
+const lowerPageReveals = document.querySelectorAll('.below-plans-reveal');
+if (lowerPageReveals.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const lowerPageRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+
+  lowerPageReveals.forEach((element) => lowerPageRevealObserver.observe(element));
+}
+
+const safraContactForm = document.querySelector('#safra-contact-form');
+if (safraContactForm) {
+  const submitButton = safraContactForm.querySelector('.contact-form-submit');
+  const status = safraContactForm.querySelector('.contact-status');
+
+  safraContactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!safraContactForm.reportValidity() || safraContactForm.dataset.submitting === 'true') return;
+
+    const fields = new FormData(safraContactForm);
+    const payload = Object.fromEntries(['name', 'phone', 'city', 'interest', 'message'].map((key) => [key, String(fields.get(key) || '').trim()]));
+
+    safraContactForm.dataset.submitting = 'true';
+    safraContactForm.setAttribute('aria-busy', 'true');
+    if (submitButton) submitButton.disabled = true;
+    if (status) { status.removeAttribute('data-error'); status.textContent = 'Enviando sua mensagem...'; }
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error('Contact submission failed');
+
+      safraContactForm.reset();
+      if (status) { status.removeAttribute('data-error'); status.textContent = 'Mensagem enviada com sucesso. A equipe Safra entrar\u00e1 em contato.'; }
+    } catch {
+      if (status) { status.dataset.error = 'true'; status.textContent = 'N\u00e3o foi poss\u00edvel enviar agora. Tente novamente em instantes.'; }
+    } finally {
+      delete safraContactForm.dataset.submitting;
+      safraContactForm.removeAttribute('aria-busy');
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
 }

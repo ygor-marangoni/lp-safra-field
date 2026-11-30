@@ -12,6 +12,9 @@
     (() => {
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('problem-motion-ready');
+        document.documentElement.classList.add('plans-motion-ready');
+        document.documentElement.classList.add('benefits-motion-ready');
+        document.documentElement.classList.add('below-plans-motion-ready');
       }
 
       const navigation = performance.getEntriesByType?.('navigation')?.[0];
@@ -44,7 +47,7 @@
       window.addEventListener('pagehide', restoreAfterUserInput, { once: true });
     })();
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=spacing-mobile-plans-2">
   <script src="script.js" defer></script>
   <noscript>
     <style>
@@ -224,10 +227,10 @@
         <header class="section-head split resources-head">
           <div class="resources-heading">
             <p class="problem-eyebrow resources-eyebrow"><span class="problem-eyebrow__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="26" height="26"></span><span class="problem-eyebrow__title">Recursos</span></p>
-            <h2 id="feature-title">Tudo o que a rotina de campo precisa<span class="resources-period">.</span></h2>
+            <h2 id="feature-title">O essencial para cada decisão no campo<span class="resources-period">.</span></h2>
           </div>
           <div class="resources-intro">
-            <p>Clientes, visitas e recomendações ficam no histórico de cada propriedade.</p>
+            <p>Organize sua carteira, registre cada visita e transforme dados em próximos passos.</p>
             <a class="action action--plans resources-cta" href="#planos">Quero o Safra Field <span aria-hidden="true">↗</span>
               <svg class="action-outline" viewBox="0 0 280 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <rect class="action-outline__base" x="1" y="1" width="278" height="68" rx="34" pathLength="100"></rect>
@@ -236,22 +239,22 @@
             </a>
           </div>
         </header>
-        <div class="feature-journey resources-journey" data-feature-journey>
-          <div class="feature-journey__scene" aria-label="Prévia visual dos recursos do Safra Field">
-            <figure class="feature-journey__panel is-active" data-feature-panel="0" aria-hidden="false"><img src="Assets/generated/resource-clients.webp" alt="Prévia do painel de clientes, propriedades e talhões" width="1448" height="1024" loading="lazy" decoding="async"></figure>
-            <figure class="feature-journey__panel" data-feature-panel="1" aria-hidden="true"><img src="Assets/generated/resource-visits.webp" alt="Prévia do registro de visitas de campo e fotografias" width="1448" height="1024" loading="lazy" decoding="async"></figure>
-            <figure class="feature-journey__panel" data-feature-panel="2" aria-hidden="true"><img src="Assets/generated/resource-tasks.webp" alt="Prévia de tarefas pendentes e próximos retornos" width="1448" height="1024" loading="lazy" decoding="async"></figure>
-            <figure class="feature-journey__panel" data-feature-panel="3" aria-hidden="true"><img src="Assets/generated/resource-recommendations.webp" alt="Prévia de uma recomendação técnica para uma área" width="1448" height="1024" loading="lazy" decoding="async"></figure>
-            <figure class="feature-journey__panel" data-feature-panel="4" aria-hidden="true"><img src="Assets/generated/resource-soil.webp" alt="Prévia de análise de solo e indicadores por talhão" width="1448" height="1024" loading="lazy" decoding="async"></figure>
-            <figure class="feature-journey__panel" data-feature-panel="5" aria-hidden="true"><img src="Assets/generated/resource-demo-fields.webp" alt="Prévia de acompanhamento comparativo de campo demonstrativo" width="1448" height="1024" loading="lazy" decoding="async"></figure>
+        <div class="feature-journey resources-journey" data-feature-journey role="group" aria-label="Recursos do Safra Field">
+          <div class="feature-journey__scene" role="group" aria-label="Prévia visual dos recursos do Safra Field">
+            <figure class="feature-journey__panel is-active" data-feature-panel="0" aria-hidden="false"><img src="Assets/generated/resource-clients.webp" alt="Prévia do painel de clientes, propriedades e talhões" width="1448" height="1086" loading="lazy" decoding="async"></figure>
+            <figure class="feature-journey__panel" data-feature-panel="1" aria-hidden="true"><img src="Assets/generated/resource-visits.webp" alt="Prévia da tela de histórico de visitas do Safra Field" width="1448" height="1086" loading="lazy" decoding="async"></figure>
+            <figure class="feature-journey__panel" data-feature-panel="2" aria-hidden="true"><img src="Assets/generated/resource-tasks.webp" alt="Prévia de tarefas pendentes e próximos retornos" width="1448" height="1086" loading="lazy" decoding="async"></figure>
+            <figure class="feature-journey__panel" data-feature-panel="3" aria-hidden="true"><img src="Assets/generated/resource-recommendations.webp" alt="Prévia da lista de recomendações técnicas do Safra Field" width="1448" height="1086" loading="lazy" decoding="async"></figure>
+            <figure class="feature-journey__panel" data-feature-panel="4" aria-hidden="true"><img src="Assets/generated/resource-soil.webp" alt="Prévia de análise de solo e indicadores por talhão" width="1448" height="1086" loading="lazy" decoding="async"></figure>
+            <figure class="feature-journey__panel" data-feature-panel="5" aria-hidden="true"><img src="Assets/generated/resource-demo-fields.webp" alt="Prévia de acompanhamento comparativo de campo demonstrativo" width="1448" height="1086" loading="lazy" decoding="async"></figure>
           </div>
-          <div class="feature-journey__steps" aria-label="Recursos">
-            <article class="feature-step is-active" data-feature-step="0" aria-current="step"><div class="feature-step__copy"><h3>Clientes</h3><p>Produtores, propriedades e talhões com o histórico do que você já fez em cada um.</p><div class="resource-card__tags"><span>Carteira</span><span>Histórico</span></div></div><img class="feature-step__mobile-image" src="Assets/generated/resource-clients.webp" alt="" width="1448" height="1024" loading="lazy" decoding="async"></article>
-            <article class="feature-step" data-feature-step="1"><div class="feature-step__copy"><h3>Visitas</h3><p>Registre estande, infestação, estádio fenológico e fotos do ponto, mesmo sem rede.</p><div class="resource-card__tags"><span>Registro de campo</span><span>Offline</span></div></div><img class="feature-step__mobile-image" src="Assets/generated/resource-visits.webp" alt="" width="1448" height="1024" loading="lazy" decoding="async"></article>
-            <article class="feature-step" data-feature-step="2"><div class="feature-step__copy"><h3>Tarefas</h3><p>Organize o que ficou pendente em cada propriedade e saiba o que retomar no próximo retorno.</p><div class="resource-card__tags"><span>Pendências</span><span>Próximo retorno</span></div></div><img class="feature-step__mobile-image" src="Assets/generated/resource-tasks.webp" alt="" width="1448" height="1024" loading="lazy" decoding="async"></article>
-            <article class="feature-step" data-feature-step="3"><div class="feature-step__copy"><h3>Recomendações</h3><p>Consulte produto, dose e época de aplicação vinculados à área acompanhada.</p><div class="resource-card__tags"><span>Orientação técnica</span><span>Aplicação</span></div></div><img class="feature-step__mobile-image" src="Assets/generated/resource-recommendations.webp" alt="" width="1448" height="1024" loading="lazy" decoding="async"></article>
-            <article class="feature-step" data-feature-step="4"><div class="feature-step__copy"><h3>Análises de solo</h3><p>Interprete V%, saturação por bases e CTC por talhão, com cálculos de calagem e adubação.</p><div class="resource-card__tags"><span>Interpretação</span><span>Por talhão</span></div></div><img class="feature-step__mobile-image" src="Assets/generated/resource-soil.webp" alt="" width="1448" height="1024" loading="lazy" decoding="async"></article>
-            <article class="feature-step" data-feature-step="5"><div class="feature-step__copy"><h3>Campos demonstrativos</h3><p>Acompanhe tratamento e testemunha da florada à colheita e compare os resultados do ciclo.</p><div class="resource-card__tags"><span>Acompanhamento</span><span>Comparativo</span></div></div><img class="feature-step__mobile-image" src="Assets/generated/resource-demo-fields.webp" alt="" width="1448" height="1024" loading="lazy" decoding="async"></article>
+          <div class="feature-journey__steps" role="group" aria-label="Etapas dos recursos">
+            <article class="feature-step is-active" data-feature-step="0" aria-current="step"><div class="feature-step__copy"><h3>Clientes</h3><p>Reúna produtores, propriedades e talhões para retomar cada atendimento com o histórico completo.</p><div class="resource-card__tags"><span>Carteira organizada</span><span>Histórico por área</span></div></div><figure class="feature-step__mobile-visual"><img class="feature-step__mobile-image" src="Assets/generated/resource-clients.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"></figure></article>
+            <article class="feature-step" data-feature-step="1"><div class="feature-step__copy"><h3>Visitas</h3><p>Registre as condições da lavoura, anexe fotos e continue trabalhando mesmo quando o sinal falhar.</p><div class="resource-card__tags"><span>Registro de campo</span><span>Modo offline</span></div></div><figure class="feature-step__mobile-visual"><img class="feature-step__mobile-image" src="Assets/generated/resource-visits.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"></figure></article>
+            <article class="feature-step" data-feature-step="2"><div class="feature-step__copy"><h3>Tarefas</h3><p>Transforme o que ficou combinado em tarefas com prazo e saiba o que retomar em cada propriedade.</p><div class="resource-card__tags"><span>Próximas ações</span><span>Prazos e agenda</span></div></div><figure class="feature-step__mobile-visual"><img class="feature-step__mobile-image" src="Assets/generated/resource-tasks.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"></figure></article>
+            <article class="feature-step" data-feature-step="3"><div class="feature-step__copy"><h3>Recomendações</h3><p>Consulte produto, dose e época de aplicação ligados à área e ao contexto do atendimento.</p><div class="resource-card__tags"><span>Plano de manejo</span><span>Dose e época</span></div></div><figure class="feature-step__mobile-visual"><img class="feature-step__mobile-image" src="Assets/generated/resource-recommendations.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"></figure></article>
+            <article class="feature-step" data-feature-step="4"><div class="feature-step__copy"><h3>Análises de solo</h3><p>Interprete V%, saturação por bases e CTC, com cálculos de calagem e adubação para cada talhão.</p><div class="resource-card__tags"><span>Laudo interpretado</span><span>Cálculo por talhão</span></div></div><figure class="feature-step__mobile-visual"><img class="feature-step__mobile-image" src="Assets/generated/resource-soil.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"></figure></article>
+            <article class="feature-step" data-feature-step="5"><div class="feature-step__copy"><h3>Campos demonstrativos</h3><p>Acompanhe tratamento e testemunha durante o ciclo e compare os resultados até a colheita.</p><div class="resource-card__tags"><span>Ensaios lado a lado</span><span>Resultado do ciclo</span></div></div><figure class="feature-step__mobile-visual"><img class="feature-step__mobile-image" src="Assets/generated/resource-demo-fields.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async"></figure></article>
           </div>
         </div>
       </div>
@@ -260,25 +263,29 @@
     <section class="section modules" id="modulos" aria-labelledby="modules-title">
       <div class="wrap">
         <header class="modules-intro">
-          <p class="problem-eyebrow"><span class="problem-eyebrow__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="26" height="26"></span><span class="problem-eyebrow__title">Safra Field</span></p>
+          <p class="problem-eyebrow"><span class="problem-eyebrow__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="26" height="26"></span><span class="problem-eyebrow__title">Benefícios</span></p>
           <h2 id="modules-title">Vantagens para você<span class="problem-period">.</span></h2>
         </header>
         <div class="benefit-grid">
           <article class="benefit-card benefit-card--wide">
-            <div class="benefit-card__art benefit-card__art--phone"><img src="Assets/generated/mockup-web.webp" alt="Mockup do Safra Field com visitas e tarefas na tela inicial" width="1963" height="1473" loading="lazy" decoding="async"></div>
-            <div class="benefit-card__copy"><h3>Visitas bem registradas.</h3><p>Fotos, observações e informações do talhão ficam reunidas em cada atendimento.</p></div>
-          </article>
-          <article class="benefit-card">
-            <div class="benefit-card__art"><img src="Assets/generated/problem-benefit-history.webp" alt="Ilustração de um calendário organizado" width="643" height="643" loading="lazy" decoding="async"></div>
-            <div class="benefit-card__copy"><h3>Histórico sempre à mão.</h3><p>Retome o contexto de cada propriedade antes da próxima visita.</p></div>
-          </article>
-          <article class="benefit-card">
-            <div class="benefit-card__art"><img src="Assets/generated/problem-benefit-pending.webp" alt="Ilustração de uma prancheta de tarefas" width="735" height="1024" loading="lazy" decoding="async"></div>
-            <div class="benefit-card__copy"><h3>Pendências organizadas.</h3><p>Saiba o que ficou para acompanhar e planeje os próximos passos.</p></div>
+            <div class="benefit-card__art"><img src="Assets/generated/benefit-safra-ia-v5.webp" alt="Captura original do chat Safra IA composta na tela de um celular no cafezal" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="benefit-card__copy"><h3>Safra IA</h3><p><span class="benefit-copy--full">Consulte o histórico da propriedade e encontre respostas para decidir com mais segurança em cada visita ao campo.</span><span class="benefit-copy--compact">Respostas práticas para decidir melhor em cada visita.</span></p></div>
           </article>
           <article class="benefit-card benefit-card--wide">
-            <div class="benefit-card__art"><img src="Assets/generated/problem-benefit-recommendation.webp" alt="Ilustração de uma muda em crescimento" width="960" height="1024" loading="lazy" decoding="async"></div>
-            <div class="benefit-card__copy"><h3>Recomendações com contexto.</h3><p>Consulte orientações técnicas relacionadas à área e ao histórico do talhão.</p></div>
+            <div class="benefit-card__art"><img src="Assets/generated/benefit-organizacao-v3.webp" alt="Dashboard do Safra Field aberto em um tablet na mesa de trabalho" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="benefit-card__copy"><h3>Organização</h3><p><span class="benefit-copy--full">Clientes, propriedades e tarefas organizados em uma visão clara para retomar cada atendimento com contexto.</span><span class="benefit-copy--compact">Clientes, propriedades e tarefas em uma visão clara para retomar cada atendimento com contexto.</span></p></div>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-card__art"><img src="Assets/generated/benefit-produtividade-v2.webp" alt="Agrônomo consulta informações em um tablet entre os cafezais" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="benefit-card__copy"><h3>Aumento da produtividade</h3><p><span class="benefit-copy--full">Encontre registros com rapidez e ganhe mais tempo para conversar com o produtor e acompanhar a lavoura.</span><span class="benefit-copy--compact">Menos tempo buscando registros. Mais foco no campo.</span></p></div>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-card__art"><img src="Assets/generated/benefit-offline-final.webp" alt="Agrônoma mostra o Safra Field no celular durante uma visita aos cafezais, com ícone de Wi-Fi desligado" width="1448" height="1086" loading="lazy" decoding="async"></div>
+            <div class="benefit-card__copy"><h3>Acesso mesmo sem rede</h3><p><span class="benefit-copy--full">Registre visitas, observações e fotos sem sinal. Os dados ficam salvos no aparelho e sincronizam quando a conexão voltar.</span><span class="benefit-copy--compact">Registre sem sinal; os dados sincronizam quando a conexão volta.</span></p></div>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-card__art"><img src="Assets/generated/benefit-tudo-em-um-v3.webp" alt="Dashboard do Safra Field em um tablet ao lado do aplicativo no celular" width="1536" height="1024" loading="lazy" decoding="async"></div>
+            <div class="benefit-card__copy"><h3>Tudo num lugar só</h3><p><span class="benefit-copy--full">Reúna visitas, recomendações, fotos e tarefas de cada propriedade em um só lugar, sempre fáceis de consultar.</span><span class="benefit-copy--compact">Visitas, fotos e recomendações em um só lugar.</span></p></div>
           </article>
         </div>
       </div>
@@ -286,47 +293,247 @@
 
     <section class="section plans" id="planos" aria-labelledby="plans-title">
       <div class="wrap">
-        <div class="section-head split"><div><p class="eyebrow">Planos</p><h2 id="plans-title">Escolha pelo tamanho da carteira.</h2></div><p>Consulte os valores, limites e opções disponíveis para a sua consultoria na página do produto.</p></div>
-        <div class="plan-layout">
-          <div class="plan-list"><h3>O que comparar</h3><ul><li><span>Clientes ativos</span><p>Quantos produtores você atende hoje?</p></li><li><span>Análises de solo</span><p>Que volume você costuma consultar ou registrar?</p></li><li><span>Recursos do plano</span><p>O que você usa para acompanhar os atendimentos?</p></li></ul></div>
-          <div class="plan-action"><img src="Assets/logoicon.svg" alt="" width="43" height="43" loading="lazy"><h3>Planos Safra Field</h3><a class="action" href="https://safracrm.com.br/field#planos">Consultar oferta Safra <span aria-hidden="true">↗</span></a></div>
+        <header class="section-head plans-head">
+          <div class="plans-heading">
+            <p class="problem-eyebrow plans-eyebrow"><span class="problem-eyebrow__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="26" height="26"></span><span class="problem-eyebrow__title">Planos</span></p>
+            <h2 id="plans-title">Você paga pelo tamanho da sua carteira<span class="plans-period">.</span></h2>
+          </div>
+        </header>
+        <div class="plans-grid">
+          <article class="plan-card" aria-labelledby="plan-starter-title">
+            <div class="plan-card__top">
+              <div class="plan-card__heading"><h3 id="plan-starter-title">Starter</h3><p>Para começar a atender com organização.</p></div>
+              <p class="plan-card__price"><span class="plan-card__currency">R$</span><strong>89,90</strong><span class="plan-card__period">/mês</span></p>
+              <a class="action action--plans plan-card__cta plan-card__cta--quiet" href="https://safracrm.com.br/field#planos">Assinar Starter <span aria-hidden="true"></span></a>
+            </div>
+            <div class="plan-card__details">
+              <p class="plan-card__includes-label">Inclui:</p>
+              <ul class="plan-card__features">
+                <li><strong>3 clientes</strong> ativos</li>
+                <li><strong>10 análises</strong> de solo por ano</li>
+                <li>Visitas com fotos, mesmo sem sinal</li>
+                <li>Análises interpretadas e relatórios em PDF</li>
+              </ul>
+            </div>
+          </article>
+          <article class="plan-card plan-card--featured" aria-labelledby="plan-pro-title">
+            <span class="plan-card__ribbon"><span aria-hidden="true">★</span> Recomendado</span>
+            <div class="plan-card__top">
+              <div class="plan-card__heading"><h3 id="plan-pro-title">Pro</h3><p>Para uma carteira em crescimento.</p></div>
+              <p class="plan-card__price"><span class="plan-card__currency">R$</span><strong>139,90</strong><span class="plan-card__period">/mês</span></p>
+              <a class="action action--plans plan-card__cta plan-card__cta--primary" href="https://safracrm.com.br/field#planos">Assinar Pro <span aria-hidden="true"></span></a>
+            </div>
+            <div class="plan-card__details">
+              <p class="plan-card__includes-label">Tudo do Starter, mais:</p>
+              <ul class="plan-card__features">
+                <li><strong>Safra IA</strong> com 60 perguntas por mês</li>
+                <li><strong>10 clientes</strong> ativos</li>
+                <li><strong>60 análises</strong> de solo por ano</li>
+                <li>Recomendações e relatórios em PDF</li>
+                <li>Comparativo de análises</li>
+                <li>Campos demonstrativos</li>
+                <li>Tarefas e agenda</li>
+              </ul>
+            </div>
+          </article>
+          <article class="plan-card plan-card--dark" aria-labelledby="plan-expert-title">
+            <span class="plan-card__ribbon plan-card__ribbon--light">Mais completo</span>
+            <div class="plan-card__top">
+              <div class="plan-card__heading"><h3 id="plan-expert-title">Expert</h3><p>Para ampliar a carteira sem limites.</p></div>
+              <p class="plan-card__price"><span class="plan-card__currency">R$</span><strong>229,90</strong><span class="plan-card__period">/mês</span></p>
+              <a class="action action--plans plan-card__cta plan-card__cta--dark" href="https://safracrm.com.br/field#planos">Assinar Expert <span aria-hidden="true"></span></a>
+            </div>
+            <div class="plan-card__details">
+              <p class="plan-card__includes-label">Tudo do Pro, mais:</p>
+              <ul class="plan-card__features">
+                <li><strong>Clientes ilimitados</strong></li>
+                <li><strong>Análises de solo ilimitadas</strong></li>
+                <li><strong>Safra IA com 200 perguntas por mês</strong></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-contact" id="atendimento" aria-labelledby="service-contact-title">
+      <div class="wrap service-contact__wrap">
+        <div class="service-contact__card below-plans-reveal">
+          <figure class="service-contact__photo">
+            <img src="Assets/generated/safra-support.webp" alt="Agrônoma e produtor conversam enquanto consultam informações em um tablet na lavoura de café" width="1536" height="1024" loading="lazy" decoding="async">
+            <figcaption class="service-contact__note">
+              <span class="service-contact__note-mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="24" height="24"></span>
+              <span>Atendimento próximo<strong>para sua consultoria</strong></span>
+            </figcaption>
+          </figure>
+          <div class="service-contact__copy">
+            <p class="problem-eyebrow service-contact__eyebrow"><span class="problem-eyebrow__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="26" height="26"></span><span class="problem-eyebrow__title">Atendimento Safra</span></p>
+            <h2 id="service-contact-title">Sua rotina no campo com <span>mais contexto</span><span class="service-contact__period">.</span></h2>
+            <p>Fale com a equipe Safra para tirar dúvidas sobre os recursos e planos do Safra Field.</p>
+            <a class="action action--plans service-contact__cta" href="mailto:suporte@safracrm.com.br?subject=Conversa%20sobre%20o%20Safra%20Field">Falar com a equipe Safra <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section compare" id="comparacao" aria-labelledby="compare-title">
       <div class="wrap">
-        <div class="section-head split"><div><p class="eyebrow">Escolha por perfil</p><h2 id="compare-title">Safra Field ou SafraCRM?</h2></div><p>O ponto de partida é como você trabalha e quem precisa acompanhar a operação.</p></div>
-        <div class="compare-grid">
-          <article class="profile profile--field"><p class="eyebrow">Para sua consultoria</p><h3>Safra Field</h3><p>Você atende fazendas por conta própria e organiza seu trabalho por propriedade e talhão.</p><dl><dt>Rotina</dt><dd>Visitas técnicas e acompanhamento da carteira</dd><dt>Prioridade</dt><dd>Ter os registros do campo à mão</dd></dl><a class="action" href="#planos">Ver Planos <span aria-hidden="true">↗</span></a></article>
-          <article class="profile"><p class="eyebrow">Para sua operação comercial</p><h3>SafraCRM</h3><p>Sua revenda ou cooperativa tem uma equipe comercial e precisa acompanhar a operação em conjunto.</p><dl><dt>Rotina</dt><dd>Gestão da equipe e da carteira comercial</dd><dt>Prioridade</dt><dd>Acompanhar o trabalho de vendas</dd></dl><a class="text-link" href="https://safracrm.com.br/">Conhecer o SafraCRM <span aria-hidden="true">↗</span></a></article>
+        <header class="compare-heading below-plans-reveal below-plans-reveal--intro">
+          <div>
+            <p class="problem-eyebrow compare-eyebrow">
+              <span class="problem-eyebrow__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="26" height="26"></span>
+              <span class="problem-eyebrow__title">Escolha por perfil</span>
+            </p>
+            <h2 id="compare-title">Três produtos.<br>Um para cada perfil<span class="compare-period">.</span></h2>
+          </div>
+          <p class="compare-heading__aside">Escolha pelo jeito que você trabalha no dia a dia<span class="compare-heading__dash" aria-hidden="true"></span></p>
+        </header>
+
+        <div class="compare-list" role="list" aria-label="Produtos Safra por perfil">
+          <article class="compare-row below-plans-reveal" role="listitem">
+            <div class="compare-row__product">
+              <span class="compare-row__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="28" height="28"></span>
+              <h3>Safra <span class="compare-row__product-name">Field</span></h3>
+            </div>
+            <p class="compare-row__focus"><img src="Assets/generated/compare-icon-field.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span>Visitas, recomendações e análises</span></p>
+            <div class="compare-row__details"><p>Para o agrônomo que atende fazendas por conta própria e organiza o trabalho por talhão.</p><a class="action action--plans compare-cta" href="#planos">Ver planos <span aria-hidden="true">↗</span></a></div>
+          </article>
+
+          <article class="compare-row below-plans-reveal" role="listitem">
+            <div class="compare-row__product">
+              <span class="compare-row__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="28" height="28"></span>
+              <h3>Safra <span class="compare-row__product-name">Farm</span></h3><span class="compare-row__status">Em breve</span>
+            </div>
+            <p class="compare-row__focus"><img src="Assets/generated/compare-icon-farm.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span>Custos, estoque e manejos</span></p>
+            <div class="compare-row__details"><p>Para o produtor saber quanto custa cada saca e o que a equipe está fazendo na lavoura.</p><a class="action action--plans compare-cta" href="mailto:suporte@safracrm.com.br?subject=Lista%20de%20espera%20Safra%20Farm">Entrar na lista de espera <span aria-hidden="true">↗</span></a></div>
+          </article>
+
+          <article class="compare-row below-plans-reveal" role="listitem">
+            <div class="compare-row__product">
+              <span class="compare-row__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="28" height="28"></span>
+              <h3>Safra<span class="compare-row__product-name">CRM</span></h3>
+            </div>
+            <p class="compare-row__focus"><img src="Assets/generated/compare-icon-crm.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span>Pipeline, pedidos e metas</span></p>
+            <div class="compare-row__details"><p>Para a revenda ou cooperativa com equipe comercial que acompanha a operação em conjunto.</p><a class="action action--plans compare-cta" href="https://safracrm.com.br/">Agendar uma conversa <span aria-hidden="true">↗</span></a></div>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="section wrap faq" id="faq" aria-labelledby="faq-title">
-      <div><p class="eyebrow">Perguntas frequentes</p><h2 id="faq-title">Dúvidas antes de começar?</h2><a class="text-link" href="#planos">Ver planos <span aria-hidden="true">↗</span></a></div>
-      <div class="faq-list">
-        <details><summary>O que funciona sem internet?</summary><p>No aplicativo, você pode registrar a visita, preencher o checklist e guardar fotos no aparelho. O acesso pelo navegador exige conexão.</p></details>
-        <details><summary>O que acontece quando o sinal volta?</summary><p>O aplicativo sincroniza os registros feitos offline quando a conexão é restabelecida.</p></details>
-        <details><summary>Preciso de computador para usar?</summary><p>Você pode usar o Safra Field pelo celular. O navegador oferece uma tela maior para consultar os registros com conexão.</p></details>
-        <details><summary>Qual a diferença entre Safra Field e SafraCRM?</summary><p>O Field atende o agrônomo que gerencia a própria consultoria. O SafraCRM é voltado à operação comercial de revendas e cooperativas. <a href="#comparacao">Veja a comparação</a>.</p></details>
-        <details><summary>Como saber qual plano serve para mim?</summary><p>Compare o número de clientes ativos, o volume de análises e os recursos disponíveis. <a href="#planos">Veja o que comparar</a>.</p></details>
-        <details><summary>Onde consulto as condições de contratação e cancelamento?</summary><p>Confira os <a href="https://safracrm.com.br/termos">termos de uso</a> e consulte a equipe se tiver dúvidas antes de contratar.</p></details>
-        <details><summary>Como esclareço dúvidas sobre dados de clientes?</summary><p>Consulte a <a href="https://safracrm.com.br/privacidade">política de privacidade</a> e fale com o suporte sobre acesso, exportação ou exclusão de dados.</p></details>
-        <details><summary>Como falo com o suporte?</summary><p>Envie sua dúvida para o <a href="mailto:suporte@safracrm.com.br">e-mail de suporte da Safra</a>.</p></details>
+      <div class="faq-intro below-plans-reveal below-plans-reveal--intro">
+        <p class="problem-eyebrow faq-eyebrow"><span class="problem-eyebrow__mark"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="26" height="26"></span><span class="problem-eyebrow__title">Perguntas frequentes</span></p>
+        <h2 id="faq-title">Tudo mais claro antes de começar<span class="faq-period">.</span></h2>
+        <p class="faq-intro__text">Veja como o Safra Field acompanha sua rotina, do primeiro registro à próxima visita.</p>
+        <a class="action action--plans faq-cta" href="mailto:suporte@safracrm.com.br?subject=Duvida%20sobre%20o%20Safra%20Field">Falar com a equipe Safra <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="faq-list" aria-label="Dúvidas frequentes sobre o Safra Field">
+        <details class="below-plans-reveal" open>
+          <summary>Para quem é o Safra Field?</summary>
+          <div class="faq-answer"><p>Para o agrônomo que presta consultoria e trabalha sozinho. Organiza clientes, visitas, recomendações e análises de solo num lugar só, no celular e no computador.</p></div>
+        </details>
+        <details class="below-plans-reveal">
+          <summary>Funciona sem internet no campo?</summary>
+          <div class="faq-answer"><p>Sim. No app, você registra a visita, tira fotos e anota tudo mesmo sem sinal. Quando a internet volta, ele envia sozinho.</p></div>
+        </details>
+        <details class="below-plans-reveal">
+          <summary>Funciona no celular e no computador?</summary>
+          <div class="faq-answer"><p>Sim. Tem app para iPhone (App Store) e Android (Google Play), além da versão no navegador do computador. É a mesma conta e os mesmos dados nos dois.</p></div>
+        </details>
+        <details class="below-plans-reveal">
+          <summary>Quanto custa e qual a diferença entre os planos?</summary>
+          <div class="faq-answer faq-answer--plans">
+            <p><strong>Starter · R$ 89,90/mês</strong> — até 3 clientes ativos e 10 análises de solo por ano.</p>
+            <p><strong>Pro · R$ 139,90/mês</strong> — até 10 clientes, 60 análises por ano e Safra IA com 60 perguntas por mês.</p>
+            <p><strong>Expert · R$ 229,90/mês</strong> — clientes e análises ilimitados, e Safra IA com 200 perguntas por mês.</p>
+            <a class="faq-compare-link" href="#planos">Comparar planos <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4.75 12h14.5m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </details>
+        <details class="below-plans-reveal">
+          <summary>O que é a Safra IA?</summary>
+          <div class="faq-answer"><p>É o seu assistente dentro do app. Você pergunta, escrevendo ou falando, coisas como “o que tenho para hoje?” ou “quando visitei o João?”, e ele responde com os seus próprios dados. Está nos planos Pro e Expert.</p></div>
+        </details>
+        <details class="below-plans-reveal">
+          <summary>Como posso pagar? Tem plano anual?</summary>
+          <div class="faq-answer"><p>Você pode pagar com cartão de crédito, boleto ou Pix. No plano anual, ganha 15% de desconto e pode parcelar em até 12 vezes no cartão.</p></div>
+        </details>
+        <details class="below-plans-reveal">
+          <summary>E se eu quiser trocar de plano ou cancelar?</summary>
+          <div class="faq-answer"><p>Você pode subir de plano quando quiser. Se escolher um plano menor, define quais clientes continuam ativos; os demais ficam guardados para consulta. Você pode solicitar o cancelamento em até 7 dias após a compra.</p></div>
+        </details>
       </div>
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
-      <div class="wrap"><h2 id="closing-title">Leve o histórico para a próxima visita.</h2><a class="action" href="#planos">Ver Planos <span aria-hidden="true">↗</span></a></div>
+      <div class="wrap closing-inner">
+        <div class="contact-copy below-plans-reveal below-plans-reveal--intro">
+          <h2 id="closing-title">Chegou a hora de organizar <span>sua rotina<span class="closing-period">.</span></span></h2>
+          <p>Conte um pouco sobre seu trabalho e o que busca. A equipe Safra ajuda a entender como o Field pode acompanhar sua consultoria.</p>
+        </div>
+        <div class="contact-form-card below-plans-reveal">
+          <a class="contact-form-brand" href="#inicio" aria-label="Safra Field, in&#237;cio"><img src="Assets/logoicon%20verde%20escura.svg" alt="" width="58" height="58"><span class="visually-hidden">Safra Field</span></a>
+          <form action="/api/contact" method="post" id="safra-contact-form">
+            <div class="contact-fields">
+              <label class="contact-field--wide"><span class="contact-field-label">Seu nome <span aria-hidden="true">*</span></span><input autocomplete="name" maxlength="100" name="name" placeholder="Como podemos chamar voc&#234;?" required></label>
+              <label><span class="contact-field-label">Seu celular <span aria-hidden="true">*</span></span><input autocomplete="tel" inputmode="tel" maxlength="22" name="phone" pattern="[+0-9() .-]{10,22}" placeholder="(16) 99999-9999" required type="tel"></label>
+              <label><span class="contact-field-label">Sua cidade <span aria-hidden="true">*</span></span><input autocomplete="address-level2" maxlength="100" name="city" placeholder="Cidade onde voc&#234; trabalha" required></label>
+              <label class="contact-field--wide"><span class="contact-field-label">O que voc&#234; busca? <span aria-hidden="true">*</span></span><select name="interest" required><option value="">Selecione uma op&#231;&#227;o</option><option>Conhecer o Safra Field</option><option>Planos e pre&#231;os</option><option>Recursos do aplicativo</option><option>Come&#231;ar a usar</option><option>Outra d&#250;vida</option></select></label>
+              <label class="contact-message">Quer contar mais alguma coisa?<textarea maxlength="1200" name="message" placeholder="Conte um pouco sobre sua rotina ou d&#250;vida" rows="3"></textarea></label>
+            </div>
+            <button class="contact-form-submit" type="submit"><span>Enviar mensagem</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="contact-status" role="status" aria-live="polite"></p>
+          </form>
+          <noscript><p class="contact-noscript">Ative o JavaScript para enviar sua mensagem pelo formul&aacute;rio.</p></noscript>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="footer">
-      <div class="wrap footer-grid">
-      <div><a class="brand" href="#inicio" aria-label="Safra Field, início"><img src="Assets/logoicon.svg" alt="" width="28" height="28"><span>Safra <span class="brand-field">Field</span></span></a><p>Gestão da rotina de consultoria agronômica.</p></div>
-      <div><strong>Safra Field</strong><a href="#como-funciona">Como funciona</a><a href="#funcionalidades">Funcionalidades</a><a href="#planos">Planos</a></div>
-      <div><strong>Informações</strong><a href="#faq">Perguntas frequentes</a><a href="#planos">Planos</a><a href="https://safracrm.com.br/">SafraCRM</a><a href="https://safracrm.com.br/termos">Termos de uso</a><a href="https://safracrm.com.br/privacidade">Privacidade</a></div>
+  <footer class="footer" aria-label="Rodap&#233; Safra Field">
+    <div class="wrap footer-wrap">
+      <div class="footer-main below-plans-reveal">
+        <div class="footer-identity">
+          <a class="brand" href="#inicio" aria-label="Safra Field, in&#237;cio"><img src="Assets/logoicon.svg" alt="" width="30" height="30"><span>Safra <span class="brand-field">Field</span></span></a>
+          <p class="footer-tagline">Organize sua rotina no campo, do primeiro registro ao pr&#243;ximo retorno.</p>
+          <div class="footer-download">
+            <h2>Baixe nosso aplicativo</h2>
+            <div class="store-badges" aria-label="Aplicativo para iPhone e Android">
+              <a href="https://play.google.com/store/search?q=Safra%20Field&amp;c=apps" aria-label="Buscar Safra Field no Google Play" target="_blank" rel="noopener noreferrer"><img class="store-icon store-icon--google" src="Assets/generated/google-play-icon.svg" alt="" width="30" height="30"><span><small>Dispon&#237;vel no</small><strong>Google Play</strong></span></a>
+              <a href="https://apps.apple.com/br/app/safra-tecnologia/id6825177205" aria-label="Baixar Safra Tecnologia na App Store" target="_blank" rel="noopener noreferrer"><img class="store-icon store-icon--apple" src="Assets/generated/apple-store-icon.svg" alt="" width="30" height="30"><span><small>Baixe na</small><strong>App Store</strong></span></a>
+            </div>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Navega&#231;&#227;o do rodap&#233;">
+          <div class="footer-nav-group">
+            <h2>Safra Field</h2>
+            <a href="#problema">Como funciona</a><a href="#como-funciona">Na pr&#225;tica</a><a href="#funcionalidades">Recursos</a><a href="#modulos">Benef&#237;cios</a><a href="#planos">Planos</a><a href="#faq">Perguntas frequentes</a>
+          </div>
+          <div class="footer-nav-group">
+            <h2>Institucional</h2>
+            <a href="https://safracrm.com.br/termos">Termos de uso</a>
+            <a href="https://safracrm.com.br/privacidade">Pol&#237;tica de privacidade</a>
+          </div>
+        </nav>
+        <div class="footer-aside">
+          <section class="footer-contact">
+            <h2>Fale com a Safra</h2>
+            <p>Tem uma d&#250;vida sobre o Safra Field? A equipe pode ajudar.</p>
+            <a class="footer-contact__email footer-contact__social" href="https://api.whatsapp.com/send/?phone=5516992818902&amp;text=Ol%C3%A1%21+Tenho+uma+d%C3%BAvida+sobre+o+Safra+Field.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.9 7.9 0 0 1-11.7 6.9L4 19.5l1.2-4A7.9 7.9 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 8.4c.2-.5.5-.5.8-.5h.4c.2 0 .3.1.4.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.3-.1.5.4.7.9 1.2 1.6 1.6.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.6.5-1-.1-2.2-.7-3.3-1.7-1.2-1.1-2-2.4-2.2-3.4-.1-.7.2-1.4.8-1.8Z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+            <a class="footer-contact__email footer-contact__with-icon" href="mailto:suporte@safracrm.com.br"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>suporte@safracrm.com.br</span></a>
+            <a class="footer-contact__email footer-contact__social" href="https://www.instagram.com/safra.field/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Safra Field"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.7" r="1" fill="currentColor"/></svg><span>Instagram</span></a>
+          </section>
+          <section class="footer-company-info">
+            <h2>Empresa</h2>
+            <p><strong>Safra Tecnologia Inova Simples (I.S.)</strong><br>CNPJ 68.855.955/0001-64</p>
+            <address>Rua Nilton Coelho Gon&#231;alves, Jardim Samello V<br>Franca, SP &middot; CEP 14410-013</address>
+          </section>
+        </div>
+      </div>
+      <div class="footer-bottom below-plans-reveal">
+        <div class="footer-bottom-meta">
+          <span>&copy; 2026 Safra Field &middot; Todos os direitos reservados</span>
+          <span class="footer-credit">Desenvolvido pela <a href="https://mercoestudio.com.br/" target="_blank" rel="noopener noreferrer">Merco</a></span>
+        </div>
+      </div>
     </div>
   </footer>
 </body>
