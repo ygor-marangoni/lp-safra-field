@@ -3047,7 +3047,8 @@ main > .closing {
 .footer-credit a { color: rgba(255, 253, 248, .84); font-weight: 600; text-underline-offset: .2em; transition: color .18s ease; }
 .footer-credit a:hover { color: #f0bd68; }
 @media (max-width: 560px) {
-  .footer-bottom-meta { gap: 7px 16px; }
+  .footer-bottom-meta { justify-content: flex-start; gap: 7px 16px; }
+  .footer-credit { margin-left: 0; }
 }
 
 /* Ritmo compacto apenas para mobile; desktop e notebook preservam a escala atual. */
@@ -3081,4 +3082,9 @@ main > .closing {
   .footer { padding-top: 64px; }
   .footer-identity .brand { gap: 8px; font-size: 1.22rem; }
   .footer-identity .brand img { width: 30px; height: 30px; }
+}
+
+@media (max-width: 560px) {
+  .footer-bottom-meta { justify-content: flex-start; }
+  .footer-credit { margin-left: 0; }
 }
