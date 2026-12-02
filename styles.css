@@ -3050,7 +3050,7 @@ main > .closing {
 @media (max-width: 700px) {
   main > .section,
   main > .service-contact { padding-block: 56px 32px; }
-  main > .problem-section { padding-block: 56px 32px; }
+  main > .problem-section { padding-block: 16px 32px; }
   main > .demo,
   main > .resources,
   main > .faq { padding-block: 64px 32px; }
