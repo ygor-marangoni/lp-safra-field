@@ -296,15 +296,11 @@ if (plansSection && 'IntersectionObserver' in window && !window.matchMedia('(pre
 
 const heroForTexture = document.querySelector('.hero');
 if (heroForTexture) {
+  const heroEdge = document.querySelector('.hero-edge');
   let textureFrame = 0;
   const updateHeroTextureHeight = () => {
     textureFrame = 0;
-    const contentEdge = window.matchMedia('(min-width: 851px)').matches
-      ? Math.max(
-          heroForTexture.querySelector('.hero-hand')?.getBoundingClientRect().bottom ?? 0,
-          heroForTexture.querySelector('.hero-copy')?.getBoundingClientRect().bottom ?? 0
-        )
-      : heroForTexture.getBoundingClientRect().bottom;
+    const contentEdge = heroEdge?.getBoundingClientRect().top ?? heroForTexture.getBoundingClientRect().bottom;
     document.documentElement.style.setProperty('--hero-texture-height', `${Math.ceil(contentEdge + window.scrollY)}px`);
   };
   const scheduleHeroTextureHeight = () => {

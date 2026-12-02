@@ -47,8 +47,8 @@
       window.addEventListener('pagehide', restoreAfterUserInput, { once: true });
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=spacing-mobile-plans-2">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=hero-mobile-sleeve">
+  <script src="script.js?v=field-hero-depth" defer></script>
   <noscript>
     <style>
       @media (max-width: 1050px) {
@@ -117,13 +117,71 @@
           <div class="hero-proof__copy"><strong>Mais de 40 pessoas já<br>usam o Safra Field</strong></div>
         </div>
       </div>
-      <figure class="hero-art">
-        <picture><source media="(max-width: 850px)" srcset="Assets/generated/mockup-mobile-900.webp"><img class="hero-phone" src="Assets/generated/mockup-web.webp" alt="Celular inclinado com a tela inicial do Safra Field" width="1963" height="1473" fetchpriority="high"></picture>
-        <span class="hero-hand-fade" aria-hidden="true">
-          <picture><source media="(max-width: 850px)" srcset="Assets/generated/mao-mobile-900.webp"><img class="hero-hand" src="Assets/generated/mao-de-apoio.webp" alt="" width="1774" height="887"></picture>
-        </span>
+      <figure class="hero-art hero-scene" aria-label="Safra Field no celular com exemplos de talhão, análise de solo, visita e agenda">
+        <div class="hero-scene__device" aria-hidden="true">
+          <img class="hero-scene__handset" src="Assets/generated/hero-agronomo.webp" alt="" width="1254" height="1254" fetchpriority="high">
+          <img class="hero-scene__screen" src="Assets/generated/hero-safra-app.webp" alt="" width="591" height="1280">
+        </div>
+        <div class="hero-scene__card hero-scene__card--field" aria-hidden="true">
+          <img class="hero-scene__pin" src="Assets/generated/hero-field-pin.webp" alt="" width="175" height="192">
+          <span class="hero-scene__label">Área acompanhada</span>
+          <strong>Talhão 04</strong>
+          <span class="hero-scene__detail">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.1 3.3c1.7 1.4 1.6 4.3-.3 6.8-1.9 2.4-4.8 3.4-6.5 2-1.8-1.4-1.6-4.4.3-6.8 1.9-2.4 4.8-3.4 6.5-2Z" stroke="currentColor" stroke-width="1.15"/>
+              <path d="M10.7 3c.25 2.6-.6 3.9-2 4.7-1.6 1-2 2.4-2 4.7" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+            </svg>
+            <span class="hero-scene__detail-text">Café · 12,4 ha</span>
+          </span>
+        </div>
+        <div class="hero-scene__card hero-scene__card--soil" aria-hidden="true">
+          <span class="hero-scene__label">Análise de solo</span>
+          <svg class="hero-scene__ph-icon" viewBox="0 0 23 59" fill="none">
+            <defs>
+              <linearGradient id="hero-ph-glass">
+                <stop stop-color="#779381"/><stop offset=".22" stop-color="#e4eee6"/><stop offset=".46" stop-color="#fcfdf4"/><stop offset="1" stop-color="#8da796"/>
+              </linearGradient>
+              <linearGradient id="hero-ph-sample">
+                <stop stop-color="#466650"/><stop offset=".38" stop-color="#a6bd86"/><stop offset="1" stop-color="#526d4e"/>
+              </linearGradient>
+            </defs>
+            <path d="M4.5 8h14v40a7 7 0 0 1-14 0V8Z" fill="url(#hero-ph-glass)" stroke="#8fa498" stroke-width=".6"/>
+            <path d="M6 32c3.4 2.4 7.5 2.4 11 0v16a5.5 5.5 0 0 1-11 0V32Z" fill="url(#hero-ph-sample)"/>
+            <path d="M7 13v35M13 18h3m-3 5h3m-3 5h3" stroke="#fffdf3" stroke-linecap="round" opacity=".78"/>
+            <rect x="2.5" y="4.5" width="18" height="5" rx="2" fill="url(#hero-ph-glass)" stroke="#8fa498" stroke-width=".6"/>
+            <ellipse cx="11.5" cy="5.4" rx="7.5" ry="1.6" fill="#edf5eb" stroke="#a2b3a8" stroke-width=".5"/>
+          </svg>
+          <div class="hero-scene__reading"><strong>5,8</strong><span>pH em CaCl₂</span></div>
+          <span class="hero-scene__scale">
+            <span class="hero-scene__scale-track"></span>
+            <span class="hero-scene__scale-limits"><span>4,0</span><span>7,5</span></span>
+          </span>
+        </div>
+        <div class="hero-scene__card hero-scene__card--visit" aria-hidden="true">
+          <span class="hero-scene__portrait">
+            <img src="Assets/generated/agronomo-ficticio-4-112.webp" alt="" width="112" height="112">
+            <span class="hero-scene__portrait-check">
+              <svg viewBox="0 0 16 16" fill="none"><path d="m4 8.2 2.6 2.6L12 5.3" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </span>
+          <span class="hero-scene__visit-copy">
+            <span class="hero-scene__label">Visita técnica</span>
+            <strong>Ana Clara</strong>
+            <span class="hero-scene__status">Concluída <span class="hero-scene__status-time">· <time datetime="21:54">21h54</time></span></span>
+          </span>
+        </div>
+        <div class="hero-scene__card hero-scene__card--agenda" aria-hidden="true">
+          <span class="hero-scene__date"><b>12</b><span>DEZ</span></span>
+          <span class="hero-scene__agenda-copy"><span class="hero-scene__label">Próximo retorno</span><strong>Talhão 04</strong></span>
+          <img class="hero-scene__clipboard" src="Assets/generated/problem-benefit-pending.webp" alt="" width="725" height="998">
+        </div>
       </figure>
     </section>
+    <div class="hero-edge" aria-hidden="true">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+        <path d="M0 100h399c19 0 30-6 44-20l65-64c12-12 24-16 42-16h450v100Z" fill="currentColor"/>
+      </svg>
+    </div>
 
     <section class="section problem-section" id="problema" aria-labelledby="problema-title">
       <img class="problem-landscape" src="Assets/generated/problem-landscape.webp" alt="" aria-hidden="true" width="2880" height="960" loading="eager" fetchpriority="low" decoding="async">
